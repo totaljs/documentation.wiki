@@ -120,6 +120,14 @@ schema.define( name, type, [required[, filters]] )
 
 > TO DO
 
+### Method chaining
+
+> TO DO
+
+## Controller routing
+
+> TO DO
+
 ## See also
 
 * [builder.js](https://github.com/totaljs/framework/blob/master/builders.js) - source code for schema system
