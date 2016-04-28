@@ -17,6 +17,10 @@ NEWSCHEMA( 'SchemaName' ).make( function( schema ) {
 
   // define properties
 
+  // custom defaults
+
+  // custom validators
+
   // define CRUD methods
 
   // define additional workflow methods
@@ -109,6 +113,14 @@ schema.define( name, type, [required[, filters]] )
 > Format validation occurs for `'uid'`, `'email'`, `'url'` and `'phone'` types, using the String prototype methods `.isUID()`, `.isEmail()`, `.isURL()` and `.isPhone()` respectively.
 
 **filters**:
+
+> TO DO
+
+### Custom defaults
+
+> TO DO
+
+### Custom validators
 
 > TO DO
 
