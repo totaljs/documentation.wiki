@@ -24,7 +24,7 @@ NEWSCHEMA( 'SchemaName' ).make( function( schema ) {
 }
 ```
 
-The `'SchemaName'` should be a unique name of your choosing, for example `NEWSCHEMA( 'UserSettings' )`.
+The `'SchemaName'` should be a unique name of your choosing, for example `NEWSCHEMA('UserSettings')`.
 
 > It is convention to use [PascalCase](https://en.wikipedia.org/wiki/PascalCase) for schema names, and to prefix the schema name with the model name - this makes it easier to determine which script a schema is from when that schema is referenced in another script. For example, if your script is `/models/clients.js` (Client model) then schemas in that file would have names like `Client`, `ClientSettings`, etc.
 
