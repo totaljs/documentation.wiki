@@ -17,9 +17,9 @@ NEWSCHEMA( 'SchemaName' ).make( function( schema ) {
 
   // define properties
 
-  // custom defaults
+  // property defaults
 
-  // custom validators
+  // property validators
 
   // define CRUD methods
 
@@ -75,7 +75,7 @@ schema.define( name, type, [required[, filters]] )
 
 **type**:
 
-> The **type** parameter specifies the type of information in the field. The following types are currently supported (note: any strings are converted to lowercase so, for example, `'Number'` would become `'number'`)...
+> The **type** parameter specifies the property's data type. The following types are currently supported (note: any strings are converted to lowercase so, for example, `'Number'` would become `'number'`)...
 > 
 > Strings:
 > * `String` or `'string'` - variable length string
@@ -109,7 +109,7 @@ schema.define( name, type, [required[, filters]] )
 
 **required**:
 
-> The optional *required* parameter will force the schema to check that a field is defined in any interactions with the schema methods - if not, an error will be generated.
+> The optional **required** parameter will force the schema to check that a field is defined in any interactions with the schema methods - if not, an error will be generated.
 > 
 > Also, required fields will invoke additional validation if applicable to the field type. For example, to check that the data provided is the correct type, length, format or schema. Again, an error will be generated if the data fails to validate.
 > 
@@ -117,13 +117,51 @@ schema.define( name, type, [required[, filters]] )
 
 **filters**:
 
+> The optional **filters** parameter allows you to add tags to a field, and then later you can quickly filter a list of fields to specific tags, or even filter object properties to a specific set of fields using the tags.
+>
+> Example:
+>
+> ```javascript
+>   schema.define('id', Number, 'read');
+>   schema.define('name', String, true, 'read|create|update');
+>   schema.define('email', String, true, 'read|create');
+> 
+>   // some time later...
+> 
+>   console.log(schema.filter('*read'));
+>   // Properties including tag 'read'
+>   // Output: [ 'id', 'name', 'email' ]
+> 
+>   console.log(schema.filter('read'));
+>   // Properties with only tag 'read'
+>   // Output: [ 'id' ]
+> 
+>   console.log(schema.filter('*update'));
+>   // Properties including tag 'update'
+>   // Output: [ 'name' ]
+> 
+>   console.log(schema.filter('*update', true));
+>   // Properties excluding tag 'update'
+>   // Output: [ 'id', 'email' ]
+> 
+>   console.log(schema.filter('*update', { name: 'Peter', id: 1 }));
+>   // Filter to properties including tag 'update'
+>   // Output: { name: 'Peter' }
+> 
+>   console.log(schema.filter('*create', { name: 'Peter', email: 'petersirka@gmail.com', id: 5 }));
+>   // Filter to properties including tag 'create'
+>   // Output: { name: 'Peter', email: 'petersirka@gmail.com' }
+> 
+>   console.log(schema.filter('*create', { name: 'Peter', email: 'petersirka@gmail.com', id: 5 }, true));
+>   // Filter to properties excluding tag 'create'
+>   // Output: { id: 5 }
+> ```
+
+### Property defaults
+
 > TO DO
 
-### Custom defaults
-
-> TO DO
-
-### Custom validators
+### Property validators
 
 > TO DO
 
