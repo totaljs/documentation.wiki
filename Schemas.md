@@ -6,7 +6,7 @@ In TotalJS, schemas define [CRUD interfaces](https://en.wikipedia.org/wiki/Creat
 
 ## Defining a schema
 
-Schemas are defined in your models - the `.js` files located in the `/models` folder. Multiple schemas can be defined in the same model.
+Schemas cam be defined anywhere, but ideally should be put in your models - the `.js` files located in the `/models` folder. Multiple schemas can be defined in the same file.
 
 For example, you might use `/models/user.js` to define several schemas (CRUD interfaces) associated with users of your site.
 
@@ -82,8 +82,11 @@ schema.define( name, type, [required[, filters]] )
 > * `'string(n)'`, `'varchar(n)'`, `'nvarchar(n)'`, `'text(n)'` - fixed length string of `n` characters
 >  * Example: `'string(80)'` would be 80 chars
 > * `'camelize'`, `'camelcase'` or `'camel'` - converts string to camelCase (v2.0+)
+>  * Can also specify length, eg. `'camelize(80)'`
 > * `'lowerize'`, `'lowercase'` or `'lower'` - converts string to lowercase (v2.0+)
+>  * Can also specify length, eg. `'lowerize(80)'`
 > * `'upperize'`, `'uppercase'` or `'upper'` - converts string to uppercase (v2.0+)
+>  * Can also specify length, eg. `'upperize(80)'`
 > * `'uid'` - a unique identifier string, max length 20 chars (v2.0+)
 > * `'email'` - an email address string, max length 120 chars (v2.0+)
 > * `'URL'` - a URL string, max length 500 chars (v2.0+)
