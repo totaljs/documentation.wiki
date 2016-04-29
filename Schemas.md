@@ -101,6 +101,7 @@ schema.define( name, type, [required[, filters]] )
 > * `Array`, `'array'` or `'[]'`- an array of any object type
 > * `'[type]'` - an array of a specific type
 >  * Example: `'[date]'` would be an array of dates
+>  * Example: `'[lower(10)]'` would be an array of lowercase strings of max 10 chars (eg. for tags field)
 > * `Boolean`, `'Boolean'` or `'Bool'` - a boolean
 > * `Date`, `'Date'` or `'Time'` - a date
 > * `Object` or `'object'` - an object
