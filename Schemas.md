@@ -81,7 +81,7 @@ schema.define( name, type, [required[, filters]] )
 > * `String` or `'string'` - variable length string
 > * `'string(n)'`, `'varchar(n)'`, `'nvarchar(n)'`, `'text(n)'` - fixed length string of `n` characters
 >  * Example: `'string(80)'` would be 80 chars
-> * `'camelize'`, `'camelcase'` or `'camel'` - converts string to camelCase (v2.0+)
+> * `'capitalize'`, `'capitalcase'` or `'capital'` - converts string to Capital Case ([like in CSS](http://www.w3schools.com/cssref/playit.asp?filename=playcss_text-transform&preval=capitalize)) (v2.0+)
 >  * Can also specify length, eg. `'camelize(80)'`
 > * `'lowerize'`, `'lowercase'` or `'lower'` - converts string to lowercase (v2.0+)
 >  * Can also specify length, eg. `'lowerize(80)'`
