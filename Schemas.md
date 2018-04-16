@@ -6,7 +6,7 @@ In TotalJS, schemas define [CRUD interfaces](https://en.wikipedia.org/wiki/Creat
 
 ## Defining a schema
 
-Schemas cam be defined anywhere, but ideally should be put in your models - the `.js` files located in the `/models` folder. Multiple schemas can be defined in the same file.
+Schemas can be defined anywhere, but ideally should be put in your models - the `.js` files located in the `/models` folder. Multiple schemas can be defined in the same file.
 
 For example, you might use `/models/user.js` to define several schemas (CRUD interfaces) associated with users of your site.
 
